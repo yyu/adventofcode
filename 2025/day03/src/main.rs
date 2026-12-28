@@ -37,8 +37,11 @@ fn digits_to_int(digits: &[u32]) -> u64 {
 
 // Find the largest 12-digit number from a string of digits.
 // There is no zeros in the input and we can take advantage of this fact in our algorithm.
-// We will use two indices i and j to scan the string. If we find removing one digit will make the number with the first non-zero digits bigger, we will mark this digit by changing its value to zero.
-// When we scan the string, if we find a zero, that means it's a mark we made previously and we will skip this digit.
+// We will use two indices i and j to scan the string. If we find removing one digit will make the
+// number with the first non-zero digits bigger, we will mark this digit by changing its value to
+// zero.
+// When we scan the string, if we find a zero, that means it's a mark we made previously and we will
+// skip this digit.
 fn largest_12_digits(line: &str) -> u64 {
     let mut digits = line_to_digits(line);
     println!("       {:?}", digits);
