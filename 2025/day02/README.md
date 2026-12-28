@@ -68,4 +68,4 @@ Adding up all the invalid IDs in this example produces `4174379265`.
 
 Your puzzle answer was `49046150754`.
 
-Both parts of this puzzle are complete! They provide two gold stars: **
+Both parts of this puzzle are complete! They provide two gold stars: `**`

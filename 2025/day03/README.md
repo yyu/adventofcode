@@ -62,3 +62,6 @@ The total output joltage is now much larger: `987654321111` + `811111111119` + `
 
 What is the new total output joltage?
 
+Your puzzle answer was `171039099596062`.
+
+Both parts of this puzzle are complete! They provide two gold stars: `**`
