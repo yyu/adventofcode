@@ -36,68 +36,56 @@ fn digits_to_int(digits: &[u32]) -> u64 {
 }
 
 // Find the largest 12-digit number from a string of digits.
+//
 // There is no zeros in the input and we can take advantage of this fact in our algorithm.
-// We will use two indices i and j to scan the string. If we find removing one digit will make the
-// number with the first non-zero digits bigger, we will mark this digit by changing its value to
+//
+// We will use two indices i and j to scan the string. If we find that removing one digit will make
+// the number with the non-zero digits bigger, we will mark this digit by changing its value to
 // zero.
-// When we scan the string, if we find a zero, that means it's a mark we made previously and we will
-// skip this digit.
+//
+// When we scan the string, if we find a zero, that means it's a marker we made previously and we
+// will skip this digit.
 fn largest_12_digits(line: &str) -> u64 {
     let mut digits = line_to_digits(line);
-    println!("       {:?}", digits);
 
-    loop {
-        let mut nr_digits = 0;
-        let mut first_digit_beyond_12 = None;
-        for (i, d) in digits.iter().enumerate() {
-            if *d != 0 {
-                nr_digits += 1;
-                if nr_digits > 12 {
-                    first_digit_beyond_12 = Some(i);
-                    break;
-                }
+    for i in 0..line.len() { print!("{i:2},"); }; println!();
+    println!("{:?}  i,  j,  k", digits);
+
+    for k in 12..line.len() {
+        let (mut i, mut j) = (0, 1);
+        let mut digit_to_remove = k;
+        loop {
+            if j > k {
+                break;
             }
-        }
-        if first_digit_beyond_12.is_none() {
-            break;
-        }
-        let first_digit_beyond_12 = first_digit_beyond_12.unwrap();
-        let mut digit_removed = false;
-        for k in first_digit_beyond_12..line.len() {
-            let (mut i, mut j) = (0, 1);
-            loop {
-                if j > k {
-                    break;
-                }
-                if digits[j] == 0 {
-                    j += 1;
-                    continue;
-                }
-                if digits[i] == 0 {
-                    i += 1;
-                    continue;
-                }
-                if i == j {
-                    // zeros in the beginning
-                    j += 1;
-                    continue;
-                }
-                // println!("{:2}, {:2} {:?}", i, j, digits);
-                if digits[i] < digits[j] {
-                    digits[i] = 0;
-                    digit_removed = true;
-                    // println!("{:2}, {:2} {:?}", i, j, digits);
-                    break;
-                }
-                (i, j) = (i + 1, j + 1);
+            if digits[j] == 0 {
+                j += 1;
+                continue;
             }
+            if digits[i] == 0 {
+                i += 1;
+                continue;
+            }
+            if i == j {
+                // zeros in the beginning
+                j += 1;
+                continue;
+            }
+
+            assert!(i < j && j <= k);
+            assert!(digits[i] * digits[j] != 0); // both are nonzero
+
+            if digits[i] < digits[j] {
+                digit_to_remove = i;
+                break;
+            }
+            (i, j) = (i + 1, j + 1);
         }
-        if !digit_removed {
-            break;
-        }
+        println!("{:?} {:2}, {:2}, {:2} removing {}", digits, i, j, k, digit_to_remove);
+        digits[digit_to_remove] = 0;
     }
 
-    println!("       {:?}", digits);
+    println!("{:?}", digits);
 
     let mut nr_digits = 0;
     let mut r: u64 = 0;
@@ -111,15 +99,16 @@ fn largest_12_digits(line: &str) -> u64 {
         }
     }
     assert!(nr_digits == 12);
-    println!("       {:?}", r);
+    println!("{:?}", r);
     r
 }
 
 fn main() {
+    // let input = include_str!("shortinput.txt");
     let input = include_str!("input.txt");
     // println!("input:\n{}", input);
 
     let result: u64 = input.trim().lines().map(largest_12_digits).sum();
-    println!(" r: {}", result);
-    // println!("Result: {}", result);
+    assert!(result == 3121910778619 /* short input */ || result == 171039099596062);
+    println!("Result: {}", result);
 }
