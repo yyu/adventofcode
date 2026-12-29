@@ -54,26 +54,10 @@ fn largest_12_digits(line: &str) -> u64 {
     for k in 12..line.len() {
         let (mut i, mut j) = (0, 1);
         let mut digit_to_remove = k;
-        loop {
-            if j > k {
-                break;
-            }
-            if digits[j] == 0 {
-                j += 1;
-                continue;
-            }
-            if digits[i] == 0 {
-                i += 1;
-                continue;
-            }
-            if i == j {
-                // zeros in the beginning
-                j += 1;
-                continue;
-            }
-
-            assert!(i < j && j <= k);
-            assert!(digits[i] * digits[j] != 0); // both are nonzero
+        while j <= k {
+            while digits[i] == 0 { i += 1 }
+            j = i + 1;
+            while digits[j] == 0 { j += 1 }
 
             if digits[i] < digits[j] {
                 digit_to_remove = i;
@@ -81,24 +65,17 @@ fn largest_12_digits(line: &str) -> u64 {
             }
             (i, j) = (i + 1, j + 1);
         }
-        println!("{:?} {:2}, {:2}, {:2} removing {}", digits, i, j, k, digit_to_remove);
+        println!( "{:?} {:2}, {:2}, {:2} removing {}", digits, i, j, k, digit_to_remove);
         digits[digit_to_remove] = 0;
     }
 
     println!("{:?}", digits);
+    assert!(digits.iter().filter(|&&x| x != 0).count() == 12);
 
-    let mut nr_digits = 0;
-    let mut r: u64 = 0;
-    for d in digits {
-        if d != 0 {
-            r = r * 10 + u64::from(d);
-            nr_digits += 1;
-            if nr_digits == 12 {
-                break;
-            }
-        }
-    }
-    assert!(nr_digits == 12);
+    let r: u64 = digits
+        .iter()
+        .filter(|&&x| x != 0)
+        .fold(0u64, |a, e| a * 10 + u64::from(*e));
     println!("{:?}", r);
     r
 }
