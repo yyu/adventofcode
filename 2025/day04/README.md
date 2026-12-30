@@ -42,4 +42,6 @@ x.@@@.@@@@
 x.x.@@@.x.
 ```
 
-Consider your complete diagram of the paper roll locations. How many rolls of paper can be accessed by a forklift?
+Consider your complete diagram of the paper roll locations. *How many rolls of paper can be accessed by a forklift?*
+
+Your puzzle answer was `1363`.
