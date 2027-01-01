@@ -1,9 +1,9 @@
 pub mod grid {
-    // `width` and `height` are private so no outsider can build me without calling `from_str()`
+    // fields are private so no outsider can build me without calling `from_str()`
     pub struct Grid {
-        pub vec2d: Vec<Vec<char>>,
-        width: usize,  // no `pub`
-        height: usize, // no `pub`
+        vec2d: Vec<Vec<char>>, // no `pub`
+        width: usize,          // no `pub`
+        height: usize,         // no `pub`
     }
 
     impl std::fmt::Display for Grid {

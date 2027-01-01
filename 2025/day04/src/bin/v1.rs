@@ -9,9 +9,9 @@ where
         for element in row.as_ref() {
             print!("{}", element);
         }
-        println!("");
+        println!();
     }
-    println!("");
+    println!();
 }
 
 fn input_to_grid(input: &str) -> Vec<Vec<char>> {
