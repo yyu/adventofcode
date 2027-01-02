@@ -1,14 +1,11 @@
+use anyhow::{Context, Result};
 use std::collections::HashSet;
 use std::range::RangeInclusive;
-use anyhow::{Context, Result};
 
 fn parse_input(input: &str) -> Result<(Vec<RangeInclusive<u64>>, Vec<u64>)> {
     let lines: Vec<_> = input.lines().map(|s| s.to_string()).collect();
 
-    let empty_line_idx = lines
-        .iter()
-        .position(String::is_empty)
-        .context("no blank line")?;
+    let empty_line_idx = lines.iter().position(String::is_empty).context("no blank line")?;
 
     let ranges = lines.get(0..empty_line_idx).context("no ranges")?;
     let ids = lines.get(empty_line_idx + 1..).context("no IDs")?;
@@ -42,19 +39,15 @@ fn simplify_ranges(ranges: Vec<RangeInclusive<u64>>) -> Vec<RangeInclusive<u64>>
     let mut new_ranges = Vec::with_capacity(n);
     let mut overlapped = HashSet::new();
     for i in 0..n {
-        if overlapped.contains(&i) {
-            continue;
-        }
+        if overlapped.contains(&i) { continue; }
         let mut r = ranges[i];
         for j in (i + 1)..n {
-            if overlapped.contains(&j) {
-                continue;
-            }
+            if overlapped.contains(&j) { continue; }
             // println!("checking   {i} and {j}: {:?}, {:?}", r, ranges[j]);
             if are_overlapped(&r, &ranges[j]) {
                 r = RangeInclusive {
                     start: std::cmp::min(r.start, ranges[j].start),
-                    last: std::cmp::max(r.last,  ranges[j].last)
+                    last: std::cmp::max(r.last, ranges[j].last),
                 };
                 // println!("duplicated {i} and {j}: {:?}, {:?} ==> {:?}", r, ranges[j], r);
                 overlapped.insert(j);
